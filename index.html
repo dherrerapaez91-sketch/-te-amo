@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Ti 💘</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(to top,#ff8fa3,#ffc2d1,#ffe5ec);
+}
+
+/* Layout */
+.container{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    height:100vh;
+    padding:0 120px;
+}
+
+/* Árbol */
+.tree-container{
+    position:relative;
+    width:450px;
+}
+
+.tree{
+    width:100%;
+}
+
+/* Corazones en ramas */
+.leaf{
+    position:absolute;
+    font-size:24px;
+    color:#ff1744;
+    text-shadow:0 0 10px #ff1744,
+                0 0 20px #ff1744,
+                0 0 40px #ff1744;
+    animation:pulse 2s infinite alternate;
+}
+
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.2);}
+}
+
+/* Pétalos */
+.petal{
+    position:absolute;
+    font-size:18px;
+    animation:fall linear forwards;
+}
+
+@keyframes fall{
+    0%{
+        transform:translateY(-50px) rotate(0deg);
+        opacity:1;
+    }
+    100%{
+        transform:translateY(100vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Botón corazón */
+.button-area{
+    position:relative;
+    text-align:center;
+}
+
+.button-heart{
+    font-size:140px;
+    cursor:pointer;
+    animation:beat 1.2s infinite;
+}
+
+@keyframes beat{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.15);}
+    100%{transform:scale(1);}
+}
+
+/* Flecha */
+.arrow{
+    font-size:28px;
+    margin-bottom:10px;
+    animation:move 1s infinite alternate;
+}
+
+@keyframes move{
+    from{transform:translateY(0);}
+    to{transform:translateY(-10px);}
+}
+
+/* Mini corazones explosión */
+.mini{
+    position:absolute;
+    font-size:20px;
+    pointer-events:none;
+    animation:explode 1s forwards;
+}
+
+@keyframes explode{
+    0%{
+        opacity:1;
+        transform:translate(0,0) scale(1);
+    }
+    100%{
+        opacity:0;
+    }
+}
+
+/* Mensaje */
+#mensaje{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:white;
+    padding:50px;
+    border-radius:25px;
+    font-size:28px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(0,0,0,0.2);
+    transition:0.4s;
+}
+
+#mensaje.mostrar{
+    transform:translate(-50%,-50%) scale(1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Árbol -->
+    <div class="tree-container">
+        <img src="arbol.png" class="tree">
+        <div id="leaves"></div>
+    </div>
+
+    <!-- Botón -->
+    <div class="button-area">
+        <div class="arrow">⬇ OPRIME ⬇</div>
+        <div class="button-heart" id="btnHeart">💘</div>
+    </div>
+
+</div>
+
+<div id="mensaje">
+💌 Desde que llegaste a mi vida,
+todo florece más bonito.
+<br><br>
+Eres mi persona favorita 💘
+</div>
+
+<script>
+
+/* === CORAZONES SIGUIENDO RAMAS (forma real) === */
+
+const leaves = document.getElementById("leaves");
+
+for(let i=0;i<150;i++){
+
+    const heart=document.createElement("div");
+    heart.classList.add("leaf");
+    heart.innerHTML="💘";
+
+    // Forma tipo árbol (curva orgánica)
+    let x,y;
+
+    do{
+        x = Math.random()*420;
+        y = Math.random()*320;
+    }while(
+        y > 260 || 
+        Math.pow((x-210)/180,2) + Math.pow((y-150)/140,2) > 1
+    );
+
+    heart.style.left=x+"px";
+    heart.style.top=y+"px";
+    heart.style.fontSize=(Math.random()*12+22)+"px";
+
+    leaves.appendChild(heart);
+}
+
+/* === PÉTALOS SUAVES === */
+
+function createPetal(){
+    const petal=document.createElement("div");
+    petal.classList.add("petal");
+    petal.innerHTML="🌸";
+
+    petal.style.left=Math.random()*window.innerWidth+"px";
+    petal.style.animationDuration=(Math.random()*5+5)+"s";
+    petal.style.fontSize=(Math.random()*10+15)+"px";
+
+    document.body.appendChild(petal);
+
+    setTimeout(()=>{petal.remove();},10000);
+}
+
+setInterval(createPetal,800);
+
+/* === EXPLOSIÓN DE CORAZONES === */
+
+const btn=document.getElementById("btnHeart");
+
+btn.addEventListener("click",function(e){
+
+    document.getElementById("mensaje").classList.add("mostrar");
+
+    for(let i=0;i<20;i++){
+        const mini=document.createElement("div");
+        mini.classList.add("mini");
+        mini.innerHTML="💘";
+
+        mini.style.left=btn.offsetLeft+60+"px";
+        mini.style.top=btn.offsetTop+60+"px";
+
+        const angle=Math.random()*2*Math.PI;
+        const distance=Math.random()*150;
+
+        mini.style.transform=`translate(${Math.cos(angle)*distance}px,
+                                       ${Math.sin(angle)*distance}px)`;
+
+        document.body.appendChild(mini);
+
+        setTimeout(()=>{mini.remove();},1000);
+    }
+});
+
+</script>
+
+</body>
+</html>
